@@ -1,0 +1,146 @@
+{
+  "dataset": "LIAR",
+  "mapping": {
+    "pants-fire": "FAKE",
+    "false": "FAKE",
+    "barely-true": "FAKE",
+    "half-true": "REAL",
+    "mostly-true": "REAL",
+    "true": "REAL"
+  },
+  "inputs": "statement text only (column 3); no speaker or metadata",
+  "split_sizes": {
+    "train": 10269,
+    "valid": 1284,
+    "test": 1283
+  },
+  "labels_per_split": {
+    "train": {
+      "false": 1998,
+      "half-true": 2123,
+      "mostly-true": 1966,
+      "true": 1683,
+      "barely-true": 1657,
+      "pants-fire": 842
+    },
+    "valid": {
+      "barely-true": 237,
+      "pants-fire": 116,
+      "false": 263,
+      "half-true": 248,
+      "true": 169,
+      "mostly-true": 251
+    },
+    "test": {
+      "true": 211,
+      "false": 250,
+      "half-true": 267,
+      "pants-fire": 92,
+      "barely-true": 214,
+      "mostly-true": 249
+    }
+  },
+  "selection": "Highest validation accuracy; ties: smaller min_df then smaller alpha. Final model retrained on train + valid; test excluded from selection and training.",
+  "validation_candidates": [
+    {
+      "min_df": 1,
+      "alpha": 0.1,
+      "accuracy": 0.6105919003115264
+    },
+    {
+      "min_df": 1,
+      "alpha": 0.5,
+      "accuracy": 0.6160436137071651
+    },
+    {
+      "min_df": 1,
+      "alpha": 1.0,
+      "accuracy": 0.6074766355140186
+    },
+    {
+      "min_df": 1,
+      "alpha": 2.0,
+      "accuracy": 0.6121495327102804
+    },
+    {
+      "min_df": 2,
+      "alpha": 0.1,
+      "accuracy": 0.6066978193146417
+    },
+    {
+      "min_df": 2,
+      "alpha": 0.5,
+      "accuracy": 0.6090342679127726
+    },
+    {
+      "min_df": 2,
+      "alpha": 1.0,
+      "accuracy": 0.6098130841121495
+    },
+    {
+      "min_df": 2,
+      "alpha": 2.0,
+      "accuracy": 0.6098130841121495
+    },
+    {
+      "min_df": 3,
+      "alpha": 0.1,
+      "accuracy": 0.6105919003115264
+    },
+    {
+      "min_df": 3,
+      "alpha": 0.5,
+      "accuracy": 0.6144859813084113
+    },
+    {
+      "min_df": 3,
+      "alpha": 1.0,
+      "accuracy": 0.6230529595015576
+    },
+    {
+      "min_df": 3,
+      "alpha": 2.0,
+      "accuracy": 0.6199376947040498
+    }
+  ],
+  "selected": {
+    "min_df": 3,
+    "alpha": 1.0,
+    "vocabulary_size": 5328
+  },
+  "validation_during_selection": {
+    "rows": 1284,
+    "accuracy": 0.6230529595015576,
+    "correct": 800,
+    "confusion_matrix_actual_by_predicted": {
+      "FAKE": {
+        "FAKE": 353,
+        "REAL": 263
+      },
+      "REAL": {
+        "FAKE": 221,
+        "REAL": 447
+      }
+    }
+  },
+  "test": {
+    "rows": 1283,
+    "accuracy": 0.6149649259547935,
+    "correct": 789,
+    "confusion_matrix_actual_by_predicted": {
+      "FAKE": {
+        "FAKE": 296,
+        "REAL": 260
+      },
+      "REAL": {
+        "FAKE": 234,
+        "REAL": 493
+      }
+    }
+  },
+  "cross_split_exact_statement_overlap": {
+    "train_valid": 5,
+    "train_test": 4,
+    "valid_test": 0
+  }
+}
