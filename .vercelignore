@@ -1,0 +1,6 @@
+# Training-only and research dataset files are not needed by the deployed site.
+data/
+source/
+model/
+README.md
+requirements.txt
